@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>Sentinel AI</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body><div class="shell"><aside class="sidebar"><a class="brand" href="index.html"><span class="mark">S</span><span><b>sentinel<span>.ai</span></b><small>SECURITY INTELLIGENCE</small></span></a><div class="nav-label">WORKSPACE</div><nav>
+<a class="active" href="index.html" data-nav="overview">⌂ <span>Overview</span></a>
+<div class="nav-label group-label">ANALYSIS TOOLS</div>
+<a href="message.html" data-nav="message">▤ <span>Message analysis</span></a>
+<a href="url.html" data-nav="url">↗ <span>URL inspection</span></a>
+<a href="phone.html" data-nav="phone">⌁ <span>Phone patterns</span></a>
+<a href="risk.html" data-nav="risk">◈ <span>AI risk assessment</span></a>
+<div class="nav-label group-label">RECORDS</div><a href="history.html" data-nav="history">◷ <span>Recent detections</span></a></nav>
+<div class="sidebar-bottom"><div class="api-indicator"><i id="api-dot"></i><span><b id="api-label">Checking API…</b><small id="api-detail">Local Flask service</small></span></div><small class="version">ACADEMIC PROTOTYPE · V1.1</small></div></aside>
+<main class="main"><header class="topbar"><div class="breadcrumb">SECURITY OPERATIONS <b>/</b> <span id="crumb">OVERVIEW</span></div><div class="top-right"><span class="local-pill">● LOCAL ENVIRONMENT</span><span class="avatar">SA</span></div></header>
+<div class="page" data-page="overview"><section class="page-head"><div><div class="eyebrow">SECURITY OPERATIONS CENTER</div><h1>Command Center</h1><p class="subtitle">Threat intelligence at a glance. Review detection activity and launch a focused analysis.</p></div><button class="btn secondary" id="refresh-overview">↻ Refresh data</button></section>
+<section class="panel advanced-analytics" id="advanced-analytics">
+<div class="panel-head"><div><div class="eyebrow">ADVANCED ANALYTICS</div><h2>Security overview</h2><p id="advanced-range-label">Actual database records · Last 30 days</p></div><div class="report-actions"><div id="advanced-loading" class="connection-state" aria-live="polite"><b>Loading analytics…</b></div><button class="btn secondary" id="download-security-report" type="button">Download PDF report</button></div></div>
+<div class="analytics-controls">
+<label>Period<select id="analytics-range"><option value="today">Today</option><option value="7d">Last 7 days</option><option value="30d" selected>Last 30 days</option><option value="90d">Last 90 days</option><option value="custom">Custom range</option></select></label>
+<label>Event type<select id="analytics-event-type"><option value="all">All events</option><option value="call">Calls</option><option value="sms">SMS</option><option value="url">URLs</option></select></label>
+<label>Risk category<select id="analytics-risk-category"><option value="all">All categories</option><option value="SAFE">Safe</option><option value="SUSPICIOUS">Suspicious</option><option value="HIGH_RISK">High risk</option><option value="UNKNOWN">Unknown</option></select></label>
+<label>Detection source<select id="analytics-source"><option value="">All sources</option><option value="web_dashboard">Web dashboard</option></select></label>
+<label id="analytics-custom-start-wrap" hidden>Start date<input id="analytics-start-date" type="date"></label>
+<label id="analytics-custom-end-wrap" hidden>End date<input id="analytics-end-date" type="date"></label>
+<label>Trend<select id="analytics-granularity"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+</div>
+<div id="advanced-error" class="analytics-error" hidden></div>
+<section class="kpis advanced-kpis">
+<article class="kpi"><div>Total events <span>◷</span></div><strong id="analytics-total-events">—</strong><small>Stored threat events</small></article>
+<article class="kpi"><div>Safe <span class="green">●</span></div><strong id="analytics-safe">—</strong><small>Safe classifications</small></article>
+<article class="kpi"><div>Suspicious <span class="amber">!</span></div><strong id="analytics-suspicious">—</strong><small>Suspicious classifications</small></article>
+<article class="kpi"><div>High risk <span class="red">!</span></div><strong id="analytics-high-risk">—</strong><small>High-risk classifications</small></article>
+<article class="kpi"><div>Unknown <span>?</span></div><strong id="analytics-unknown">—</strong><small>Failed or unavailable</small></article>
+<article class="kpi"><div>Unread alerts <span class="purple">◈</span></div><strong id="analytics-unread">—</strong><small>Unread notifications</small></article>
+</section>
+<div class="chart-grid">
+<section class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">DISTRIBUTION</div><h2>Threat categories</h2></div></div><canvas id="chart-threat-distribution" height="220"></canvas></section>
+<section class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">ACTIVITY</div><h2>Threat types</h2></div></div><canvas id="chart-threat-types" height="220"></canvas></section>
+<section class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">RISK SCORES</div><h2>Risk distribution</h2></div></div><canvas id="chart-risk-distribution" height="220"></canvas></section>
+<section class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">TREND</div><h2>Current vs previous period</h2></div></div><canvas id="chart-threat-trend" height="220"></canvas><p id="trend-comparison" class="muted"></p></section>
+</div>
+<section class="panel threat-intelligence-analytics"><div class="panel-head"><div><div class="eyebrow">THREAT INTELLIGENCE</div><h2>Reputation analytics</h2></div></div><div id="advanced-threat-intelligence" class="kpis"><p class="muted">Loading reputation records…</p></div></section>
+<section class="panel table-panel"><div class="panel-head"><div><div class="eyebrow">FILTERED ACTIVITY</div><h2>Threat events</h2><p id="analytics-table-summary">Loading database records…</p></div><input id="analytics-table-search" type="search" placeholder="Search event ID, source or result" aria-label="Search threat events"></div><div class="table-wrap"><table><thead><tr><th><button class="sort-header" data-sort="event_id">Event ID</button></th><th><button class="sort-header" data-sort="event_type">Type</button></th><th><button class="sort-header" data-sort="source">Source</button></th><th><button class="sort-header" data-sort="risk_score">Risk</button></th><th><button class="sort-header" data-sort="risk_category">Category</button></th><th>Result</th><th><button class="sort-header" data-sort="created_at">Timestamp</button></th><th>Status</th></tr></thead><tbody id="analytics-event-rows"><tr><td colspan="8" class="empty">Loading events…</td></tr></tbody></table></div><div class="history-pagination"><button class="btn secondary" id="analytics-page-prev">Previous</button><span id="analytics-page-label">Page 1</span><button class="btn secondary" id="analytics-page-next">Next</button></div></section>
+</section>
+<section class="kpis">
+<article class="kpi"><div>Total detections <span>⌕</span></div><strong id="kpi-total">—</strong><small>Saved analysis records</small></article>
+<article class="kpi"><div>High-risk findings <span class="red">!</span></div><strong id="kpi-high">—</strong><small id="kpi-high-sub">Across recent detections</small></article>
+<article class="kpi"><div>Average risk score <span class="purple">◈</span></div><strong id="kpi-average">—<small>/100</small></strong><small>Across loaded records</small></article>
+<article class="kpi"><div>Latest detection <span class="green">◷</span></div><strong class="latest" id="kpi-latest">—</strong><small id="kpi-latest-sub">No saved activity</small></article></section>
+<section class="panel table-panel"><div class="panel-head"><div><div class="eyebrow">URL PROTECTION</div><h2>Link analysis activity</h2><p>Share-to-scan URL events and manual URL assessments</p></div></div><div class="kpis"><article class="kpi"><div>URLs analysed</div><strong id="summary-url-analyses">—</strong><small>Saved URL assessments</small></article><article class="kpi"><div>Suspicious links</div><strong id="summary-suspicious-urls">—</strong><small>Medium- and high-risk results</small></article><article class="kpi"><div>High-risk links</div><strong id="summary-high-urls">—</strong><small>High risk-engine results</small></article><article class="kpi"><div>Last URL analysis</div><strong class="latest" id="summary-last-url">—</strong><small>Most recent saved URL result</small></article></div><div class="table-wrap"><table><thead><tr><th>TYPE</th><th>DOMAIN PREVIEW</th><th>SCORE</th><th>RISK</th><th>SOURCE</th><th>DATE / TIME</th></tr></thead><tbody id="url-threat-rows"><tr><td colspan="6" class="empty">Loading URL threats…</td></tr></tbody></table></div></section>
+<div class="overview-grid"><section class="panel"><div class="panel-head"><div><div class="eyebrow">DETECTION ACTIVITY</div><h2>Analysis distribution</h2><p>Saved detections by module</p></div><a href="history.html">View history →</a></div><div id="distribution" class="bars"><p class="muted">No detection records yet.</p></div></section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">QUICK ACCESS</div><h2>Run an analysis</h2><p>Each tool opens in its own workspace</p></div></div>
+<a class="quick" href="message.html"><i class="purple">▤</i><span><b>Message scam detection</b><small>Inspect suspicious text messages</small></span><em>→</em></a>
+<a class="quick" href="url.html"><i class="cyan">↗</i><span><b>Phishing URL detection</b><small>Review suspicious link structure</small></span><em>→</em></a>
+<a class="quick" href="phone.html"><i class="amber">⌁</i><span><b>Phone pattern analysis</b><small>Identify unusual digit patterns</small></span><em>→</em></a>
+<a class="quick" href="risk.html"><i class="purple">◈</i><span><b>AI risk assessment</b><small>Combine available signals</small></span><em>→</em></a></section></div>
+<section class="kpis"><article class="kpi"><div>Unified events <span>◷</span></div><strong id="summary-events">—</strong><small>Call, SMS and URL events</small></article><article class="kpi"><div>High-risk events <span class="red">!</span></div><strong id="summary-high">—</strong><small>Across unified event history</small></article><article class="kpi"><div>Notifications <span class="purple">◈</span></div><strong id="summary-notifications">—</strong><small>Threat notification records</small></article></section>
+<section class="panel table-panel"><div class="panel-head"><div><div class="eyebrow">UNIFIED PROTECTION</div><h2>Automatic and shared events</h2><p>Latest platform events, without fabricated monitoring status</p></div></div><div class="table-wrap"><table><thead><tr><th>TYPE</th><th>INPUT PREVIEW</th><th>SCORE</th><th>RISK</th><th>SOURCE</th><th>DATE / TIME</th></tr></thead><tbody id="threat-event-rows"><tr><td colspan="6" class="empty">Loading unified events…</td></tr></tbody></table></div></section>
+<section class="panel threat-intelligence-panel">
+<div class="panel-head"><div><div class="eyebrow">EXTERNAL REPUTATION</div><h2>Threat Intelligence</h2><p>Configured provider availability and recent reputation checks</p></div><small id="threat-intelligence-cache">Cache status loading…</small></div>
+<div class="kpis ti-provider-grid" id="threat-intelligence-status"><p class="muted">Loading provider status…</p></div>
+<div class="table-wrap"><table><thead><tr><th>INDICATOR</th><th>NORMALIZED</th><th>VERDICT</th><th>PROVIDER</th><th>CONFIDENCE</th><th>CHECKED</th></tr></thead><tbody id="threat-intelligence-recent"><tr><td colspan="6" class="empty">Loading reputation checks…</td></tr></tbody></table></div>
+</section>
+<section class="panel live-monitor">
+<div class="panel-head"><div><div class="eyebrow">UNIFIED MONITOR</div><h2>Live security activity</h2><p>Metrics and alerts refresh from persisted backend records every 10 seconds.</p></div><div class="connection-state"><i id="live-dot" class="offline"></i><b id="live-state">Connecting…</b><small id="live-updated">No update yet</small></div></div>
+<section class="kpis live-kpis">
+<article class="kpi"><div>Calls analysed</div><strong id="live-calls">—</strong><small>Call-pattern assessments</small></article>
+<article class="kpi"><div>Messages analysed</div><strong id="live-messages">—</strong><small>Message assessments</small></article>
+<article class="kpi"><div>URLs analysed</div><strong id="live-urls">—</strong><small>URL assessments</small></article>
+<article class="kpi"><div>Threats detected</div><strong id="live-threats">—</strong><small>Suspicious + high risk</small></article>
+<article class="kpi"><div>High risk</div><strong id="live-high">—</strong><small>High-risk findings</small></article>
+<article class="kpi"><div>Suspicious</div><strong id="live-suspicious">—</strong><small>Suspicious findings</small></article>
+<article class="kpi"><div>Safe</div><strong id="live-safe">—</strong><small>Assessed with no strong indicators</small></article>
+<article class="kpi"><div>Unknown</div><strong id="live-unknown">—</strong><small>Unavailable / unclassified</small></article>
+</section>
+<div class="live-analytics">
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">THREAT CATEGORY</div><h2>Categories</h2></div></div><div id="live-categories" class="bars"><p class="muted">Loading persisted data…</p></div></section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">RISK LEVEL</div><h2>Risk distribution</h2></div></div><div id="live-risk-levels" class="bars"><p class="muted">Loading persisted data…</p></div></section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">ACTIVITY SOURCE</div><h2>Call / SMS / URL</h2></div></div><div id="live-activity-types" class="bars"><p class="muted">Loading persisted data…</p></div></section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">LAST 7 DAYS</div><h2>Daily activity and threats</h2></div></div><div id="live-daily-trends" class="bars"><p class="muted">Loading persisted data…</p></div></section>
+</div>
+<section class="panel table-panel"><div class="panel-head"><div><div class="eyebrow">REAL-TIME FEED</div><h2>Recent threat activity</h2><p>Updated automatically from unified event history</p></div><a href="history.html">Open full history →</a></div><div class="table-wrap"><table><thead><tr><th>EVENT ID</th><th>TYPE</th><th>RESULT</th><th>CATEGORY</th><th>TIME</th></tr></thead><tbody id="live-threat-rows"><tr><td colspan="5" class="empty">Loading recent activity…</td></tr></tbody></table></div></section>
+<section class="panel table-panel"><div class="panel-head"><div><div class="eyebrow">NOTIFICATION CENTRE</div><h2>Threat alerts</h2><p id="live-notification-summary">Notification history from backend storage</p></div></div><div id="live-notifications" class="notification-list"><p class="muted">Loading notifications…</p></div></section>
+</section>
+<section class="panel table-panel"><div class="panel-head"><div><div class="eyebrow">LATEST ACTIVITY</div><h2>Recent detections</h2><p>Most recent saved results</p></div><a href="history.html">Open detection history →</a></div><div class="table-wrap"><table><thead><tr><th>TYPE</th><th>INPUT PREVIEW</th><th>SCORE</th><th>RISK</th><th>DATE / TIME</th></tr></thead><tbody id="overview-rows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div></section></div><footer class="footer"><span>© Sentinel AI · AI-Powered Cybersecurity System</span><span>Prototype results are indicators, not guarantees of safety.</span></footer></main></div><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script src="app.js"></script><script src="url-dashboard.js"></script><script src="threat-dashboard.js"></script><script src="advanced-analytics.js"></script></body></html>

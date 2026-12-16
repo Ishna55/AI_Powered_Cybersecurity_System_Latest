@@ -1,0 +1,55 @@
+{
+  "model_version": "1.0-phone-isolation-forest-pattern-anomaly",
+  "training_rows": 6000,
+  "features": [
+    "length",
+    "unique_digits",
+    "max_digit_frequency",
+    "longest_repeat_ratio",
+    "ascending_ratio",
+    "descending_ratio",
+    "bad_plus_format",
+    "out_of_range_length",
+    "leading_zeros",
+    "palindrome"
+  ],
+  "dataset_note": "Synthetic random digit-pattern baseline; detects unusual digit patterns only, not scam callers or phone reputation.",
+  "accuracy": 0.9771,
+  "classification_report": {
+    "baseline_pattern": {
+      "precision": 1.0,
+      "recall": 0.961,
+      "f1-score": 0.9801121876593575,
+      "support": 1000.0
+    },
+    "injected_pattern_anomaly": {
+      "precision": 0.9472259810554804,
+      "recall": 1.0,
+      "f1-score": 0.9728978457261988,
+      "support": 700.0
+    },
+    "accuracy": 0.9770588235294118,
+    "macro avg": {
+      "precision": 0.9736129905277402,
+      "recall": 0.9804999999999999,
+      "f1-score": 0.9765050166927781,
+      "support": 1700.0
+    },
+    "weighted avg": {
+      "precision": 0.9782695216110803,
+      "recall": 0.9770588235294118,
+      "f1-score": 0.9771415762751156,
+      "support": 1700.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      961,
+      39
+    ],
+    [
+      0,
+      700
+    ]
+  ]
+}

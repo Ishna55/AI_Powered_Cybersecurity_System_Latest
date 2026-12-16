@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Attacker Simulator · Sentinel AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/attacker.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="/"><span class="mark">S</span><span><b>sentinel<span>.ai</span></b><small>CONTROLLED TEST LAB</small></span></a>
+<div class="nav-label">LOCAL TEST ENVIRONMENT</div>
+<nav><a href="/auto-protection">◉ <span>Defender system</span></a><a class="active" href="/attacker">⌁ <span>Attacker Simulator</span></a><a href="/">⌂ <span>Sentinel overview</span></a></nav>
+<div class="sidebar-bottom"><div class="api-indicator"><i id="api-dot" class="offline"></i><span><b id="api-label">Checking connection…</b><small>Flask on this laptop</small></span></div><small class="version">SIMULATION ONLY · LOCALHOST</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="breadcrumb">LOCAL TEST LAB <b>/</b> <span>ATTACKER SIMULATOR</span></div><div class="top-right"><span class="local-pill">● LOOPBACK TARGET ONLY</span><span class="avatar">SIM</span></div></header>
+<div class="page attacker-page">
+<section class="page-head"><div><div class="eyebrow">CONTROLLED SECURITY TESTING</div><h1>Attacker Simulator</h1><p class="subtitle">Generate harmless, predefined test events for Sentinel AI on this laptop. This simulator sends data only to the local Flask API; it cannot execute commands or access remote targets.</p></div><span class="model-tag">SIMULATED EVENTS ONLY</span></section>
+<section class="target-grid">
+<article class="panel target-card"><div class="eyebrow">TARGET SYSTEM</div><h2>Sentinel AI · Defender</h2><p>Target URL</p><code>http://127.0.0.1:5000</code></article>
+<article class="panel target-card"><div class="eyebrow">SIMULATOR STATUS</div><div class="connection-state"><i id="simulator-dot" class="offline"></i><b id="simulator-state">Starting…</b><small id="simulator-detail">Local simulator is checking in</small></div></article>
+<article class="panel target-card"><div class="eyebrow">DEFENDER CONNECTION</div><div class="connection-state"><i id="defender-dot" class="offline"></i><b id="defender-state">Checking…</b><small id="defender-detail">Flask API status</small></div></article>
+</section>
+<section class="panel simulator-controls">
+<div class="panel-head"><div><div class="eyebrow">SCENARIO SELECTOR</div><h2>Choose a harmless test scenario</h2><p>Each selected scenario uses bounded, local-only sample data.</p></div></div>
+<div class="scenario-grid">
+<label class="scenario-card selected"><input type="radio" name="scenario" value="suspicious_sms" checked><span class="scenario-icon">▤</span><b>Suspicious SMS</b><small>Analyze a synthetic message with the existing message detector.</small></label>
+<label class="scenario-card"><input type="radio" name="scenario" value="phishing_url"><span class="scenario-icon">↗</span><b>Phishing URL</b><small>Score a reserved <code>.invalid</code> test URL without opening it.</small></label>
+<label class="scenario-card"><input type="radio" name="scenario" value="suspicious_call_pattern"><span class="scenario-icon">⌁</span><b>Suspicious Call Pattern</b><small>Inspect a synthetic phone-number pattern only.</small></label>
+<label class="scenario-card"><input type="radio" name="scenario" value="repeated_request"><span class="scenario-icon">↻</span><b>Repeated Request</b><small>Send paced, harmless health-check text events; 1-second gap, max 5.</small></label>
+<label class="scenario-card"><input type="radio" name="scenario" value="multiple_threat_events"><span class="scenario-icon">◈</span><b>Multiple Threat Events</b><small>Analyze one message, one URL, and one phone sample together.</small></label>
+<label class="scenario-card"><input type="radio" name="scenario" value="unknown_activity"><span class="scenario-icon">?</span><b>Unknown Activity</b><small>Verify unsupported input remains unclassified, never marked safe.</small></label>
+</div>
+<div class="simulator-form">
+<div id="scenario-details" class="scenario-details"></div>
+<label for="event-count">NUMBER OF TEST EVENTS <span class="muted">(maximum 5 per run)</span></label>
+<select id="event-count"><option value="1">1 event</option><option value="2">2 events</option><option value="3">3 events</option><option value="5">5 events</option></select>
+<div class="simulator-buttons"><button id="start-simulation" class="btn primary" type="button">Start Simulation <b>▶</b></button><button id="stop-simulation" class="btn danger" type="button" disabled>Stop Simulation ■</button><a class="btn secondary" href="/auto-protection">Open Defender Dashboard →</a></div>
+<p id="simulator-message" class="protection-message" aria-live="polite">Checking local backend connection…</p>
+<div class="api-key-row"><label for="simulator-api-key">API KEY <span class="muted">(if required by backend)</span></label><div><input id="simulator-api-key" type="password" autocomplete="off" placeholder="SENTINEL_API_KEY"><button id="save-simulator-key" class="btn secondary" type="button">Save key</button></div></div>
+</div>
+</section>
+<section class="panel table-panel">
+<div class="panel-head"><div><div class="eyebrow">TRANSMISSION LOG</div><h2>Simulation events</h2><p>Transmission status and backend analysis responses for this browser session.</p></div><button id="clear-log" class="btn secondary" type="button">Clear log</button></div>
+<div class="table-wrap"><table><thead><tr><th>TIME</th><th>SCENARIO</th><th>EVENT</th><th>TRANSMISSION</th><th>SERVER RESULT</th></tr></thead><tbody id="simulation-logs"><tr><td colspan="5" class="empty">No simulation started in this session.</td></tr></tbody></table></div>
+</section>
+<div class="note"><span><b>Safety guardrails</b>Requests are loopback-only, authenticated when the backend key is configured, require Auto Detection to be enabled, and are limited to a configurable rolling rate. Simulation inputs are saved in local event history. Sample URLs use the reserved <code>.invalid</code> domain; the backend never visits URLs. No traffic is blocked or commands executed.</span></div>
+</div>
+<footer class="footer"><span>Sentinel AI · Local simulation companion</span><span>Not a real attacker tool · no remote target support</span></footer>
+</main>
+</div>
+<script src="/attacker.js"></script>
+</body>
+</html>

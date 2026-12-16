@@ -1,0 +1,24 @@
+{
+  "model_version": "2.0-risk-random-forest-regressor",
+  "model_type": "continuous_regressor",
+  "training_rows": 12000,
+  "evaluation_rows": 3000,
+  "features": [
+    "message_score",
+    "url_score",
+    "phone_score",
+    "available_signals",
+    "high_signals",
+    "medium_signals",
+    "max_score",
+    "mean_score",
+    "score_spread",
+    "message_present",
+    "url_present",
+    "phone_present"
+  ],
+  "dataset_note": "Synthetic feature combinations labelled by a transparent continuous scoring rule; these scores are educational indicators, not verified fraud-risk labels.",
+  "mean_absolute_error": 0.128,
+  "root_mean_squared_error": 0.322,
+  "r2_score": 0.9998
+}

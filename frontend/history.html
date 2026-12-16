@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+    <title>Sentinel AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="mark">S</span><span><b>sentinel<span>.ai</span></b><small>SECURITY INTELLIGENCE</small></span></a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav>
+            <a href="index.html" data-nav="overview">⌂ <span>Overview</span></a>
+            <div class="nav-label group-label">ANALYSIS TOOLS</div>
+            <a href="message.html" data-nav="message">▤ <span>Message analysis</span></a>
+            <a href="url.html" data-nav="url">↗ <span>URL inspection</span></a>
+            <a href="phone.html" data-nav="phone">⌁ <span>Phone patterns</span></a>
+            <a href="risk.html" data-nav="risk">◈ <span>AI risk assessment</span></a>
+            <div class="nav-label group-label">RECORDS</div>
+            <a class="active" href="history.html" data-nav="history">◷ <span>Recent detections</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="api-indicator"><i id="api-dot"></i><span><b id="api-label">Checking API…</b><small id="api-detail">Local Flask service</small></span></div>
+            <small class="version">ACADEMIC PROTOTYPE · V1.1</small>
+        </div>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <div class="breadcrumb">SECURITY OPERATIONS <b>/</b> <span id="crumb">HISTORY</span></div>
+            <div class="top-right"><span class="local-pill">● LOCAL ENVIRONMENT</span><span class="avatar">SA</span></div>
+        </header>
+        <div class="page" data-page="history">
+            <section class="page-head">
+                <div><div class="eyebrow">RECORDS / ACTIVITY LOG</div><h1>Recent detections</h1><p class="subtitle">Review analysis records saved by your local SQLite database.</p></div>
+                <button class="btn secondary" id="refresh-history">↻ Refresh history</button>
+            </section>
+            <div class="history-kpis">
+                <article><small>RECORDS SHOWN</small><b id="history-count">—</b></article>
+                <article><small>HIGH-RISK RECORDS</small><b id="history-high">—</b></article>
+                <article><small>DATA SOURCE</small><b>Local SQLite</b></article>
+            </div>
+            <section class="panel table-panel">
+                <div class="panel-head"><div><h2>Detection log</h2><p>Most recent records first · up to 100 entries</p></div><input id="history-search" class="search" placeholder="Search by input or type…"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>RECORD</th><th>TYPE</th><th>INPUT PREVIEW</th><th>SCORE</th><th>RISK LEVEL</th><th>DATE / TIME</th></tr></thead>
+                        <tbody id="history-rows"><tr><td colspan="6" class="empty">Loading detection history…</td></tr></tbody>
+                    </table>
+                </div>
+                <div id="history-foot" class="table-foot">History loaded from backend API.</div>
+            </section>
+            <section class="panel table-panel">
+                <div class="panel-head">
+                    <div><div class="eyebrow">UNIFIED MONITORING</div><h2>Threat event history</h2><p>Search persisted calls, messages, URLs, and their separate analysis reports.</p></div>
+                </div>
+                <div class="history-event-filters">
+                    <input id="history-event-search" class="search" placeholder="Search event ID, category, source…" aria-label="Search threat history">
+                    <select id="history-event-type" class="search" aria-label="Filter threat event type">
+                        <option value="all">All event types</option>
+                        <option value="call">Calls</option>
+                        <option value="sms">SMS / messages</option>
+                        <option value="url">URLs</option>
+                    </select>
+                    <select id="history-risk-category" class="search" aria-label="Filter threat risk category">
+                        <option value="all">All risk categories</option>
+                        <option value="SAFE">Safe</option>
+                        <option value="SUSPICIOUS">Suspicious</option>
+                        <option value="HIGH_RISK">High risk</option>
+                        <option value="UNKNOWN">Unknown</option>
+                    </select>
+                    <input id="history-event-date" class="search" type="date" aria-label="Filter by date">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>EVENT ID</th><th>TYPE</th><th>ANALYSIS RESULT</th><th>SCORE</th><th>CATEGORY</th><th>SOURCE</th><th>DATE / TIME</th><th></th></tr></thead>
+                        <tbody id="history-event-rows"><tr><td colspan="8" class="empty">Loading threat events…</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="history-pagination"><button id="history-page-prev" class="btn secondary">← Previous</button><span id="history-page-label">Page 1</span><button id="history-page-next" class="btn secondary">Next →</button></div>
+                <section id="threat-event-detail" class="panel event-detail" hidden aria-live="polite"></section>
+            </section>
+        </div>
+        <footer class="footer"><span>© Sentinel AI · AI-Powered Cybersecurity System</span><span>Prototype results are indicators, not guarantees of safety.</span></footer>
+    </main>
+</div>
+<script src="app.js"></script>
+<script src="history-events.js"></script>
+</body>
+</html>

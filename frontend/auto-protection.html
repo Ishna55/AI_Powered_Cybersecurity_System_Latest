@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Auto Detection · Sentinel AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/auto-protection.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="/"><span class="mark">S</span><span><b>sentinel<span>.ai</span></b><small>SECURITY INTELLIGENCE</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<nav>
+<a href="/">⌂ <span>Overview</span></a>
+<div class="nav-label group-label">ANALYSIS TOOLS</div>
+<a href="/message.html">▤ <span>Message analysis</span></a>
+<a href="/url.html">↗ <span>URL inspection</span></a>
+<a href="/phone.html">⌁ <span>Phone patterns</span></a>
+<a href="/risk.html">◈ <span>AI risk assessment</span></a>
+<div class="nav-label group-label">PROTECTION</div>
+<a class="active" href="/auto-protection">◉ <span>Auto Detection</span></a>
+<a href="/attacker">⌁ <span>Attacker Simulator</span></a>
+<div class="nav-label group-label">RECORDS</div>
+<a href="/history.html">◷ <span>Recent detections</span></a>
+</nav>
+<div class="sidebar-bottom">
+<div class="api-indicator"><i id="api-dot" class="offline"></i><span><b id="api-label">Connecting…</b><small id="api-detail">Local Flask service</small></span></div>
+<small class="version">ACADEMIC PROTOTYPE · V1.1</small>
+</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="breadcrumb">SECURITY OPERATIONS <b>/</b> <span>AUTO DETECTION</span></div><div class="top-right"><span class="local-pill">● LOCAL ENVIRONMENT</span><span class="avatar">SA</span></div></header>
+<div class="page">
+<section class="page-head"><div><div class="eyebrow">DEFENDER / LOCAL EVENT MONITOR</div><h1>Auto Detection</h1><p class="subtitle">Analyze controlled, local simulation events with Sentinel AI’s existing detectors and risk engine. This prototype records and flags events; it does not block activity.</p></div><a class="btn secondary" href="/attacker">Open Attacker Simulator →</a></section>
+<section class="panel protection-panel">
+<div class="panel-head"><div><div class="eyebrow">PROTECTION CONTROL</div><h2>Automatic event analysis</h2><p>Events are accepted only from localhost and only when protection is enabled.</p></div>
+<label class="master-switch" for="auto-toggle"><input id="auto-toggle" type="checkbox"><span class="switch-track"></span><strong id="auto-toggle-label">OFF</strong></label></div>
+<p id="protection-message" class="protection-message" aria-live="polite">Checking protection status…</p>
+<div class="protection-features">
+<label class="feature-setting"><span><b>Message analysis</b><small>Existing SMS/message detector</small></span><input id="feature-sms" type="checkbox"></label>
+<label class="feature-setting"><span><b>URL analysis</b><small>Existing structural URL detector</small></span><input id="feature-urls" type="checkbox"></label>
+<label class="feature-setting"><span><b>Call pattern analysis</b><small>Existing phone anomaly detector</small></span><input id="feature-calls" type="checkbox"></label>
+</div>
+<div class="api-key-row"><label for="api-key">API KEY <span class="muted">(only needed when the backend requires one)</span></label><div><input id="api-key" type="password" autocomplete="off" placeholder="SENTINEL_API_KEY"><button id="save-api-key" class="btn secondary" type="button">Save key</button></div></div>
+</section>
+<section class="connection-grid">
+<article class="panel connection-card"><div class="eyebrow">DEFENDER BACKEND</div><div class="connection-state"><i id="backend-dot" class="offline"></i><b id="backend-state">Checking…</b><small id="backend-time">localhost Flask API</small></div></article>
+<article class="panel connection-card"><div class="eyebrow">ATTACKER SIMULATOR</div><div class="connection-state"><i id="simulator-dot" class="offline"></i><b id="simulator-state">Not connected</b><small id="simulator-time">Waiting for simulator heartbeat</small></div></article>
+</section>
+<section class="kpis auto-kpis">
+<article class="kpi"><div>Incoming events</div><strong id="event-total">0</strong><small>Saved simulation records</small></article>
+<article class="kpi"><div>Flagged threats <span class="amber">!</span></div><strong id="threat-total">0</strong><small>Medium, high, or critical</small></article>
+<article class="kpi"><div>Latest risk score <span class="purple">◈</span></div><strong id="latest-score">—</strong><small id="latest-level">No event received</small></article>
+<article class="kpi"><div>Last event <span class="green">◷</span></div><strong class="latest" id="latest-time">—</strong><small id="latest-scenario">Waiting for events</small></article>
+</section>
+<section class="panel table-panel">
+<div class="panel-head"><div><div class="eyebrow">LIVE MONITOR</div><h2>Incoming attack events</h2><p id="feed-status" aria-live="polite">Polling saved event records…</p></div><div class="event-feed-actions"><button id="refresh-events" class="btn secondary" type="button">Refresh now</button><span class="live">● AUTO REFRESH · 3 SEC</span></div></div>
+<div id="auto-event-feed" class="auto-event-feed"><p class="empty">No simulation events recorded yet.</p></div>
+</section>
+<section class="panel table-panel">
+<div class="panel-head"><div><div class="eyebrow">PERSISTED HISTORY</div><h2>Attack history</h2><p>Simulation inputs, detector explanations, and recommendations are stored locally.</p></div><span id="history-count" class="model-tag">0 RECORDS</span></div>
+<div class="table-wrap"><table><thead><tr><th>RECEIVED</th><th>SCENARIO</th><th>TYPE</th><th>SCORE</th><th>THREAT LEVEL</th><th>INPUT DETAILS</th><th>CLASSIFICATION / STATUS</th></tr></thead><tbody id="auto-history-rows"><tr><td colspan="7" class="empty">Waiting for simulation events…</td></tr></tbody></table></div>
+<div class="history-pagination"><button id="history-prev" class="btn secondary" type="button">Previous</button><span id="history-page-label">Page 1</span><button id="history-next" class="btn secondary" type="button">Next</button></div>
+</section>
+<div class="note">ⓘ <span><b>Prototype safety notice</b>Simulation message text, phone numbers, and full URLs are saved in the local event history. Scores are indicators, not verified probabilities. URLs are analyzed structurally and never opened; this feature does not block traffic or contact external targets.</span></div>
+</div>
+<footer class="footer"><span>© Sentinel AI · AI-Powered Cybersecurity System</span><span>Single laptop · localhost only · no external target activity</span></footer>
+</main>
+</div>
+<script src="/auto-protection.js"></script>
+</body>
+</html>

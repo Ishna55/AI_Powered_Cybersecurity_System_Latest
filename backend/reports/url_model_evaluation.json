@@ -1,0 +1,66 @@
+{
+  "model_version": "1.0-url-feature-random-forest",
+  "training_rows": 5000,
+  "evaluation_rows": 1250,
+  "features": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "at_count",
+    "https",
+    "is_ip",
+    "shortener",
+    "subdomain_count",
+    "suspicious_term_count",
+    "encoded_count",
+    "has_port",
+    "has_fragment",
+    "double_slash_path",
+    "punycode",
+    "host_entropy",
+    "https_token_in_host"
+  ],
+  "dataset_note": "Synthetic URLs generated from hand-authored benign and phishing-like templates. Metrics measure separation of those templates only.",
+  "accuracy": 1.0,
+  "classification_report": {
+    "less_phishing_like": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 625.0
+    },
+    "phishing_like": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 625.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1250.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1250.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      625,
+      0
+    ],
+    [
+      0,
+      625
+    ]
+  ]
+}
